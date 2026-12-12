@@ -1,0 +1,72 @@
+import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { BOOK_META, SELAR_CHECKOUT_URL } from "../content/siteConfig";
+
+/**
+ * Compact mobile-only floating BUY NOW bar.
+ * Automatically hides when near the top of the page, when a form field is focused,
+ * or when the Final Purchase section is visible so it never covers forms or primary content.
+ */
+export function FloatingMobileCta() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      const scrolledPastHero = window.scrollY > 420;
+      const activeTag = document.activeElement?.tagName.toLowerCase();
+      const typingInForm =
+        activeTag === "input" ||
+        activeTag === "textarea" ||
+        activeTag === "select";
+
+      const finalSection = document.getElementById("final-purchase");
+      let finalInView = false;
+      if (finalSection) {
+        const rect = finalSection.getBoundingClientRect();
+        finalInView = rect.top < window.innerHeight - 60 && rect.bottom > 0;
+      }
+
+      setVisible(scrolledPastHero && !typingInForm && !finalInView);
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("focusin", updateVisibility);
+    window.addEventListener("focusout", updateVisibility);
+
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("focusin", updateVisibility);
+      window.removeEventListener("focusout", updateVisibility);
+    };
+  }, []);
+
+  return (
+    <div
+      className={`md:hidden fixed bottom-0 inset-x-0 z-30 transition-all duration-300 ${
+        visible
+          ? "translate-y-0 opacity-100"
+          : "translate-y-full opacity-0 pointer-events-none"
+      }`}
+    >
+      <div className="bg-white/95 backdrop-blur-md border-t border-[#172B49]/15 px-4 py-2 flex items-center justify-between gap-3 shadow-[0_-4px_16px_rgba(23,43,73,0.1)]">
+        <div className="min-w-0">
+          <p className="text-xs font-bold text-[#172B49] truncate">
+            {BOOK_META.title}
+          </p>
+          <p className="text-[11px] text-[#172B49]/65 truncate">
+            {BOOK_META.productType}
+          </p>
+        </div>
+
+        <a
+          href={SELAR_CHECKOUT_URL}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#172B49] text-white text-xs font-semibold rounded-md hover:bg-[#347C78] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+        >
+          <span>BUY NOW</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  );
+}

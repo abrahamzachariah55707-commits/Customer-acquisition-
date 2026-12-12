@@ -1,0 +1,43 @@
+/**
+ * SITE CONFIGURATION & ASSET PLACEHOLDERS
+ * -------------------------------------------------------------------------
+ * Replace image paths, newsletter endpoints, or legal text here without
+ * modifying any page layout or UI components.
+ */
+
+export const SELAR_CHECKOUT_URL = "https://selar.com/47z1y74101";
+
+export const BOOK_META = {
+  title: "CUSTOMER ACQUISITION",
+  subtitle: "Attract, Convert & Retain Profitable Customers",
+  author: "Abraham Zachariah",
+  productType: "Digital E-book (PDF)",
+  copyrightYear: "2026",
+};
+
+/**
+ * IMAGE ASSETS
+ * -------------------------------------------------------------------------
+ * Uploaded e-book cover and showcase images stored under /public/assets/aistudio/
+ */
+export const BOOK_ASSETS = {
+  frontCoverImage:
+    "/assets/aistudio/Gemini_Generated_Image__34__0a598b12.jpeg" as string | null,
+  standingAndOpenImage:
+    "/assets/aistudio/Gemini_Generated_Image__33__b1ff255d.jpeg" as string | null,
+  backCoverImage:
+    "/assets/aistudio/Gemini_Generated_Image_qgh34rqgh34rqgh3_33ea0fe4.jpeg" as string | null,
+  authorPhotoImage: null as string | null,
+};
+
+/**
+ * NEWSLETTER PLATFORM INTEGRATION PLACEHOLDER (Brevo / MailerLite)
+ * -------------------------------------------------------------------------
+ * Leave `endpointUrl` as `null` until your Brevo or MailerLite form action
+ * or serverless proxy endpoint is ready.
+ */
+export const NEWSLETTER_INTEGRATION = {
+  providerName: "Brevo / MailerLite",
+  endpointUrl: null as string | null,
+  listIdentifier: "CUSTOMER_ACQUISITION_READERS",
+};

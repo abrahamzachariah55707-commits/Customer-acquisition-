@@ -33,7 +33,8 @@ export const BOOK_ASSETS = {
     "/assets/aistudio/Gemini_Generated_Image__33__b1ff255d.jpeg" as string | null,
   backCoverImage:
     "/assets/aistudio/Gemini_Generated_Image_qgh34rqgh34rqgh3_33ea0fe4.jpeg" as string | null,
-  authorPhotoImage: null as string | null,
+  authorPhotoImage:
+    "/assets/aistudio/Abraham_700396a9.jpeg" as string | null,
 };
 
 /**

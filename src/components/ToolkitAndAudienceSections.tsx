@@ -302,8 +302,10 @@ export function AuthorSection() {
                 <img
                   src={BOOK_ASSETS.authorPhotoImage}
                   alt={`${BOOK_META.author}, author of ${BOOK_META.title}`}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               ) : (
                 <div className="w-full h-full p-4 sm:p-6 flex flex-col items-center justify-center text-center border-2 border-dashed border-[#C6A45A]/70 m-2.5 sm:m-3 rounded-sm bg-[#F5F0E5]/70">

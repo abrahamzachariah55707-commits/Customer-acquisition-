@@ -37,13 +37,16 @@ export const BOOK_ASSETS = {
 };
 
 /**
- * NEWSLETTER PLATFORM INTEGRATION PLACEHOLDER (Brevo / MailerLite)
+ * OFFICIAL MAILCHIMP EMBEDDED FORM CONFIGURATION
  * -------------------------------------------------------------------------
- * Leave `endpointUrl` as `null` until your Brevo or MailerLite form action
- * or serverless proxy endpoint is ready.
+ * Configured from the user's official Mailchimp embedded form code.
  */
-export const NEWSLETTER_INTEGRATION = {
-  providerName: "Brevo / MailerLite",
-  endpointUrl: null as string | null,
-  listIdentifier: "CUSTOMER_ACQUISITION_READERS",
+export const MAILCHIMP_CONFIG = {
+  postUrl:
+    "https://gmail.us11.list-manage.com/subscribe/post?u=74f415d2bf94e90cd9ee56775&id=1426d68c5e&f_id=005423e1f0",
+  postJsonUrl: "https://gmail.us11.list-manage.com/subscribe/post-json",
+  u: "74f415d2bf94e90cd9ee56775",
+  id: "1426d68c5e",
+  fId: "005423e1f0",
+  honeypotFieldName: "b_74f415d2bf94e90cd9ee56775_1426d68c5e",
 };

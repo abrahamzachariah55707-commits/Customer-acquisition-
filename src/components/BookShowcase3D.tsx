@@ -148,17 +148,17 @@ export function BookShowcase3D() {
       onTouchEnd={handleTouchEnd}
     >
       {/* Coordinated 3-Image Depth Stage */}
-      <div className="book-stage relative w-full max-w-[340px] sm:max-w-[500px] lg:max-w-[540px] h-[315px] sm:h-[420px] lg:h-[465px] flex items-center justify-center overflow-hidden sm:overflow-visible touch-pan-y">
+      <div className="book-stage relative w-full max-w-[210px] min-[260px]:max-w-[260px] min-[320px]:max-w-[320px] min-[380px]:max-w-[360px] sm:max-w-[500px] lg:max-w-[540px] h-[185px] min-[260px]:h-[225px] min-[320px]:h-[280px] min-[380px]:h-[320px] sm:h-[420px] lg:h-[465px] flex items-center justify-center overflow-hidden sm:overflow-visible touch-pan-y">
         {/* Subtle Warm Cream + Teal Ambient Backdrop Glow */}
         <div
           aria-hidden="true"
-          className="absolute w-52 h-52 sm:w-80 sm:h-80 rounded-full bg-[#347C78]/10 blur-3xl pointer-events-none"
+          className="absolute w-32 min-[260px]:w-36 min-[320px]:w-48 sm:w-80 h-32 min-[260px]:h-36 min-[320px]:h-48 sm:h-80 rounded-full bg-[#347C78]/10 blur-3xl pointer-events-none"
         />
 
         {/* Grounded Editorial Shadow Beneath Center Card */}
         <div
           aria-hidden="true"
-          className="absolute bottom-3 sm:bottom-4 w-44 sm:w-64 h-6 sm:h-7 rounded-full bg-[#172B49]/22 blur-xl pointer-events-none transition-transform duration-700"
+          className="absolute bottom-2 sm:bottom-4 w-28 min-[260px]:w-32 min-[320px]:w-44 sm:w-64 h-4 sm:h-7 rounded-full bg-[#172B49]/22 blur-xl pointer-events-none transition-transform duration-700"
         />
 
         {/* All Three Uploaded Book Visuals in Coordinated Motion */}
@@ -194,8 +194,8 @@ export function BookShowcase3D() {
               }}
               className={`absolute transition-all duration-700 will-change-transform ${
                 isCenter
-                  ? "z-30 w-[198px] sm:w-[262px] lg:w-[290px] opacity-100"
-                  : "z-10 w-[178px] sm:w-[238px] lg:w-[264px] opacity-55 sm:opacity-75 hover:opacity-95 cursor-pointer"
+                  ? "z-30 w-[108px] min-[260px]:w-[132px] min-[320px]:w-[172px] min-[380px]:w-[202px] sm:w-[262px] lg:w-[290px] opacity-100"
+                  : "z-10 w-[94px] min-[260px]:w-[116px] min-[320px]:w-[152px] min-[380px]:w-[178px] sm:w-[238px] lg:w-[264px] opacity-55 sm:opacity-75 hover:opacity-95 cursor-pointer"
               }`}
             >
               <div
@@ -206,8 +206,8 @@ export function BookShowcase3D() {
                 <div
                   className={`relative aspect-[3/4] w-full rounded-sm overflow-hidden bg-[#F5F0E5] transition-shadow duration-700 ${
                     isCenter
-                      ? "shadow-[0_22px_46px_rgba(23,43,73,0.28)] ring-1 ring-[#172B49]/15"
-                      : "shadow-[0_14px_28px_rgba(23,43,73,0.16)] ring-1 ring-[#172B49]/10 brightness-[0.96]"
+                      ? "shadow-[0_18px_36px_rgba(23,43,73,0.26)] sm:shadow-[0_22px_46px_rgba(23,43,73,0.28)] ring-1 ring-[#172B49]/15"
+                      : "shadow-[0_10px_22px_rgba(23,43,73,0.16)] sm:shadow-[0_14px_28px_rgba(23,43,73,0.16)] ring-1 ring-[#172B49]/10 brightness-[0.96]"
                   }`}
                 >
                   <img
@@ -234,14 +234,14 @@ export function BookShowcase3D() {
       </div>
 
       {/* Caption for Active Book View & Compact Price Note */}
-      <p className="mt-2 px-2 text-xs font-medium text-[#172B49]/75 text-center">
+      <p className="mt-2 px-2 text-[11px] sm:text-xs font-medium text-[#172B49]/75 text-center">
         {activeSlide.caption}
       </p>
-      <div className="mt-1 flex items-center justify-center gap-2 text-xs text-[#172B49]/80">
+      <div className="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-[#172B49]/80">
         <del className="text-[#172B49]/45 line-through tabular-nums">
           {BOOK_PRICING.originalPrice}
         </del>
-        <span className="font-bold text-sm text-[#172B49] tabular-nums">
+        <span className="font-bold text-xs sm:text-sm text-[#172B49] tabular-nums">
           {BOOK_PRICING.currentPrice}
         </span>
         <span aria-hidden="true" className="text-[#C6A45A]">
@@ -257,7 +257,7 @@ export function BookShowcase3D() {
         <div
           role="tablist"
           aria-label="Book presentation views"
-          className="grid grid-cols-3 sm:inline-flex items-center p-1 bg-white border border-[#172B49]/12 rounded-md shadow-xs w-full sm:w-auto"
+          className="grid grid-cols-1 min-[260px]:grid-cols-3 sm:inline-flex items-center p-1 bg-white border border-[#172B49]/12 rounded-md shadow-xs w-full sm:w-auto gap-0.5"
         >
           {SLIDES.map((slide, idx) => {
             const isActive = idx === activeIndex;
@@ -268,7 +268,7 @@ export function BookShowcase3D() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleSelectIndex(idx)}
-                className={`min-h-[38px] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-sm transition-colors text-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78] ${
+                className={`min-h-[36px] sm:min-h-[38px] px-1.5 sm:px-3 py-1.5 text-[10px] min-[360px]:text-[11px] sm:text-xs font-medium rounded-sm transition-colors text-center leading-tight min-[360px]:whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78] ${
                   isActive
                     ? "bg-[#172B49] text-white"
                     : "text-[#172B49]/75 hover:text-[#172B49] hover:bg-[#F5F0E5]/70"
@@ -280,12 +280,12 @@ export function BookShowcase3D() {
           })}
         </div>
 
-        <div className="flex items-center justify-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous book view"
-            className="inline-flex items-center justify-center w-10 h-10 text-[#172B49]/75 hover:text-[#172B49] bg-white border border-[#172B49]/12 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+            className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-[#172B49]/75 hover:text-[#172B49] bg-white border border-[#172B49]/12 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -298,7 +298,7 @@ export function BookShowcase3D() {
                 ? "Pause automatic book showcase sequence"
                 : "Resume automatic book showcase sequence"
             }
-            className="inline-flex items-center gap-1.5 px-3 h-10 text-xs font-medium text-[#172B49]/75 hover:text-[#172B49] bg-white border border-[#172B49]/12 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 sm:h-10 text-[11px] sm:text-xs font-medium text-[#172B49]/75 hover:text-[#172B49] bg-white border border-[#172B49]/12 rounded-md transition-colors whitespace-normal min-[240px]:whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
           >
             {autoCycle && !reducedMotion ? (
               <>
@@ -317,7 +317,7 @@ export function BookShowcase3D() {
             type="button"
             onClick={handleNext}
             aria-label="Next book view"
-            className="inline-flex items-center justify-center w-10 h-10 text-[#172B49]/75 hover:text-[#172B49] bg-white border border-[#172B49]/12 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+            className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-[#172B49]/75 hover:text-[#172B49] bg-white border border-[#172B49]/12 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

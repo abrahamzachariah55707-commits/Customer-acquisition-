@@ -38,12 +38,12 @@ export function Navbar() {
           : "bg-[#F5F0E5] border-[#172B49]/10"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-2.5 min-[360px]:px-4 sm:px-6 lg:px-8 h-13 sm:h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
         {/* Zone 1: Responsive Brand Logo */}
         <a
           href="#home"
           onClick={() => setMobileOpen(false)}
-          className="inline-flex items-center shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+          className="inline-flex items-center min-w-0 shrink py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
         >
           {!logoError ? (
             <img
@@ -51,10 +51,10 @@ export function Navbar() {
               alt="taviq logo"
               referrerPolicy="no-referrer"
               onError={() => setLogoError(true)}
-              className="h-8 sm:h-9 md:h-10 w-auto max-w-[150px] sm:max-w-[180px] md:max-w-[200px] object-contain block border-0"
+              className="h-6 min-[340px]:h-7 sm:h-9 md:h-10 w-auto max-w-[105px] min-[340px]:max-w-[135px] sm:max-w-[180px] md:max-w-[200px] object-contain block border-0"
             />
           ) : (
-            <span className="font-serif-display text-[15px] sm:text-lg font-bold tracking-tight text-[#172B49] whitespace-nowrap">
+            <span className="font-serif-display text-xs min-[360px]:text-sm sm:text-lg font-bold tracking-tight text-[#172B49] truncate">
               {BOOK_META.title}
             </span>
           )}
@@ -77,8 +77,12 @@ export function Navbar() {
         </nav>
 
         {/* Zone 3: Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <BuyNowButton label="BUY NOW" variant="compact" />
+        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+          <BuyNowButton
+            label="BUY NOW"
+            variant="compact"
+            className="hidden min-[320px]:inline-flex"
+          />
 
           <button
             type="button"
@@ -86,7 +90,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#172B49] hover:bg-[#172B49]/8 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-md text-[#172B49] hover:bg-[#172B49]/8 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

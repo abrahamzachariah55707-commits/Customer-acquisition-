@@ -45,33 +45,33 @@ export function CurriculumSection() {
   return (
     <RevealSection
       id="what-youll-learn"
-      className="py-16 sm:py-24 bg-[#F5F0E5] border-t border-[#172B49]/10"
+      className="py-12 sm:py-20 lg:py-24 bg-[#F5F0E5] border-t border-[#172B49]/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 min-[360px]:px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#172B49]/12">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#347C78]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-8 border-b border-[#172B49]/12">
+          <div className="max-w-3xl min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold tracking-[0.1em] sm:tracking-[0.16em] uppercase text-[#347C78]">
               {CURRICULUM_COPY.kicker}
             </p>
-            <h2 className="mt-3 font-serif-display text-3xl sm:text-4xl font-bold text-[#172B49] leading-tight text-balance">
+            <h2 className="mt-2.5 sm:mt-3 font-serif-display text-xl min-[375px]:text-2xl sm:text-3xl lg:text-4xl font-bold text-[#172B49] leading-tight text-balance">
               {CURRICULUM_COPY.headline}
             </h2>
-            <div className="mt-4 space-y-3 text-base text-[#172B49]/85 leading-relaxed">
+            <div className="mt-3.5 sm:mt-4 space-y-2.5 sm:space-y-3 text-[13px] min-[375px]:text-sm sm:text-base text-[#172B49]/85 leading-relaxed">
               {CURRICULUM_COPY.introParagraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
-            <p className="mt-4 text-sm sm:text-base font-semibold text-[#172B49]">
+            <p className="mt-3.5 sm:mt-4 text-xs sm:text-base font-semibold text-[#172B49]">
               {CURRICULUM_COPY.leadIn}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={handleToggleAll}
-              className="px-3.5 py-2 text-xs font-medium text-[#172B49] bg-white border border-[#172B49]/15 rounded-md hover:border-[#347C78] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+              className="min-h-[38px] px-3.5 py-2 text-xs font-medium text-[#172B49] bg-white border border-[#172B49]/15 rounded-md hover:border-[#347C78] transition-colors whitespace-normal min-[260px]:whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
             >
               {allExpanded ? "Collapse All" : "Expand All Chapters"}
             </button>
@@ -79,11 +79,11 @@ export function CurriculumSection() {
         </div>
 
         {/* Interactive Stage Filter Tabs */}
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <div
             role="tablist"
             aria-label="Filter chapters by stage"
-            className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center gap-1 p-1 bg-white border border-[#172B49]/12 rounded-md w-full sm:w-auto"
+            className="grid grid-cols-1 min-[340px]:grid-cols-2 sm:inline-flex sm:flex-wrap items-stretch sm:items-center gap-1 p-1 bg-white border border-[#172B49]/12 rounded-md w-full sm:w-auto"
           >
             {STAGE_TABS.map((tab) => {
               const isActive = filter === tab.id;
@@ -94,7 +94,7 @@ export function CurriculumSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setFilter(tab.id)}
-                  className={`min-h-[40px] px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-sm transition-colors text-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78] ${
+                  className={`min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-sm font-medium rounded-sm transition-colors text-center leading-tight whitespace-normal sm:whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78] ${
                     isActive
                       ? "bg-[#172B49] text-white"
                       : "text-[#172B49]/75 hover:text-[#172B49] hover:bg-[#F5F0E5]/70"
@@ -108,7 +108,7 @@ export function CurriculumSection() {
         </div>
 
         {/* 14-Chapter Interactive Grid */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
           {filteredChapters.map((chapter: ChapterItem) => {
             const isExpanded = expandedNumbers.includes(chapter.number);
             const panelId = `chapter-panel-${chapter.number}`;
@@ -127,23 +127,23 @@ export function CurriculumSection() {
                   aria-expanded={isExpanded}
                   aria-controls={panelId}
                   onClick={() => toggleChapter(chapter.number)}
-                  className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#347C78]"
+                  className="w-full text-left p-4 sm:p-6 flex items-start justify-between gap-3 sm:gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#347C78]"
                 >
-                  <div className="flex items-start gap-4">
-                    <span className="font-serif-display text-xl font-bold text-[#347C78] tabular-nums shrink-0 leading-none pt-0.5">
+                  <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                    <span className="font-serif-display text-lg sm:text-xl font-bold text-[#347C78] tabular-nums shrink-0 leading-none pt-0.5">
                       {String(chapter.number).padStart(2, "0")}
                     </span>
-                    <div>
-                      <p className="text-xs font-medium text-[#172B49]/60 mb-1">
+                    <div className="min-w-0">
+                      <p className="text-[11px] sm:text-xs font-medium text-[#172B49]/60 mb-1">
                         Chapter {chapter.number} · {chapter.stageLabel}
                       </p>
-                      <h3 className="text-base sm:text-lg font-semibold text-[#172B49] leading-snug">
+                      <h3 className="text-sm min-[375px]:text-base sm:text-lg font-semibold text-[#172B49] leading-snug">
                         {chapter.title}
                       </h3>
                     </div>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#172B49]/60 shrink-0 mt-1 transition-transform duration-200 ${
+                    className={`w-4 h-4 sm:w-5 sm:h-5 text-[#172B49]/60 shrink-0 mt-1 transition-transform duration-200 ${
                       isExpanded ? "rotate-180 text-[#347C78]" : ""
                     }`}
                     aria-hidden="true"
@@ -159,8 +159,8 @@ export function CurriculumSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-5 sm:px-6 pb-6 pt-1 border-t border-[#172B49]/8">
-                      <p className="text-sm sm:text-[0.9375rem] text-[#172B49]/85 leading-relaxed mt-3">
+                    <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 border-t border-[#172B49]/8">
+                      <p className="text-[13px] sm:text-[0.9375rem] text-[#172B49]/85 leading-relaxed mt-2.5 sm:mt-3">
                         {chapter.summary}
                       </p>
                     </div>
@@ -172,13 +172,14 @@ export function CurriculumSection() {
         </div>
 
         {/* Section Conversion CTA */}
-        <div className="mt-10 pt-8 border-t border-[#172B49]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-sm sm:text-base font-medium text-[#172B49] max-w-2xl">
+        <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-[#172B49]/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <p className="text-[13px] sm:text-base font-medium text-[#172B49] max-w-2xl">
             {CURRICULUM_COPY.closingLine}
           </p>
           <BuyNowButton
             label={`BUY NOW · ${CURRICULUM_COPY.ctaLabel}`}
             variant="navy"
+            className="w-full sm:w-auto"
           />
         </div>
       </div>

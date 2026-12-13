@@ -53,19 +53,19 @@ export function FloatingMobileCta() {
           : "translate-y-full opacity-0 pointer-events-none"
       }`}
     >
-      <div className="bg-white/95 backdrop-blur-md border-t border-[#172B49]/15 px-4 py-2 flex items-center justify-between gap-3 shadow-[0_-4px_16px_rgba(23,43,73,0.1)]">
-        <div className="min-w-0">
-          <p className="text-xs font-bold text-[#172B49] truncate">
+      <div className="bg-white/95 backdrop-blur-md border-t border-[#172B49]/15 px-3 min-[360px]:px-4 py-2 flex items-center justify-center min-[260px]:justify-between gap-2 min-[360px]:gap-3 shadow-[0_-4px_16px_rgba(23,43,73,0.1)]">
+        <div className="hidden min-[260px]:block min-w-0">
+          <p className="text-[11px] min-[360px]:text-xs font-bold text-[#172B49] truncate">
             {BOOK_META.title}
           </p>
-          <div className="flex items-baseline gap-1.5 text-xs">
-            <del className="text-[11px] text-[#172B49]/50 line-through tabular-nums">
+          <div className="flex items-baseline gap-1 min-[360px]:gap-1.5 text-[11px] min-[360px]:text-xs">
+            <del className="text-[10px] min-[360px]:text-[11px] text-[#172B49]/50 line-through tabular-nums">
               {BOOK_PRICING.originalPrice}
             </del>
-            <span className="font-bold text-sm text-[#172B49] tabular-nums">
+            <span className="font-bold text-xs min-[360px]:text-sm text-[#172B49] tabular-nums">
               {BOOK_PRICING.currentPrice}
             </span>
-            <span className="text-[11px] text-[#347C78] font-medium truncate">
+            <span className="hidden min-[340px]:inline text-[10px] min-[360px]:text-[11px] text-[#347C78] font-medium truncate">
               · PDF
             </span>
           </div>
@@ -73,10 +73,10 @@ export function FloatingMobileCta() {
 
         <a
           href={SELAR_CHECKOUT_URL}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#172B49] text-white text-xs font-semibold rounded-md hover:bg-[#347C78] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+          className="w-full min-[260px]:w-auto inline-flex items-center justify-center gap-1 min-[360px]:gap-1.5 px-3 min-[360px]:px-4 py-2 min-[360px]:py-2.5 bg-[#172B49] text-white text-[11px] min-[360px]:text-xs font-semibold rounded-md hover:bg-[#347C78] transition-colors text-center whitespace-normal min-[240px]:whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
         >
-          <span>BUY NOW · {BOOK_PRICING.currentPrice}</span>
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>BUY · {BOOK_PRICING.currentPrice}</span>
+          <ArrowRight className="w-3 h-3 min-[360px]:w-3.5 min-[360px]:h-3.5 shrink-0" aria-hidden="true" />
         </a>
       </div>
     </div>

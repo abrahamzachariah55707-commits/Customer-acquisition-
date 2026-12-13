@@ -16,7 +16,7 @@ import {
   BENEFITS_COPY,
   TOOLKIT_COPY,
 } from "../content/bookData";
-import { BOOK_ASSETS, BOOK_META } from "../content/siteConfig";
+import { BOOK_ASSETS, BOOK_META, BOOK_PRICING } from "../content/siteConfig";
 import { BuyNowButton } from "./BuyNowButton";
 import { RevealSection } from "./RevealSection";
 
@@ -95,6 +95,39 @@ export function BenefitsSection() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Post-Benefits Value & Pricing Highlight */}
+        <div className="mt-10 bg-[#F5F0E5] border border-[#172B49]/15 rounded-md p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold tracking-[0.15em] uppercase text-[#347C78]">
+              Complete Digital E-book Package
+            </p>
+            <h3 className="mt-1.5 font-serif-display text-xl sm:text-2xl font-bold text-[#172B49]">
+              14 Chapters, 9 Practical Resources &amp; 30-Day Action Plan
+            </h3>
+            <p className="mt-1.5 text-sm text-[#172B49]/80">
+              One-time payment via Selar with immediate PDF download and no hidden fees.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 shrink-0">
+            <div className="flex flex-col sm:items-end">
+              <div className="flex items-baseline gap-2.5">
+                <del className="text-base text-[#172B49]/50 line-through tabular-nums">
+                  {BOOK_PRICING.originalPrice}
+                </del>
+                <span className="font-serif-display text-3xl font-bold text-[#172B49] tabular-nums leading-none">
+                  {BOOK_PRICING.currentPrice}
+                </span>
+              </div>
+              <p className="mt-1 text-xs font-semibold text-[#347C78]">
+                You Save {BOOK_PRICING.savings}
+              </p>
+            </div>
+
+            <BuyNowButton label="BUY NOW" variant="navy" />
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { BOOK_ASSETS, BOOK_META } from "../content/siteConfig";
+import { BOOK_ASSETS, BOOK_META, BOOK_PRICING } from "../content/siteConfig";
 
 interface ShowcaseSlide {
   id: "front" | "standing-open" | "back";
@@ -233,10 +233,24 @@ export function BookShowcase3D() {
         })}
       </div>
 
-      {/* Caption for Active Book View */}
+      {/* Caption for Active Book View & Compact Price Note */}
       <p className="mt-2 px-2 text-xs font-medium text-[#172B49]/75 text-center">
         {activeSlide.caption}
       </p>
+      <div className="mt-1 flex items-center justify-center gap-2 text-xs text-[#172B49]/80">
+        <del className="text-[#172B49]/45 line-through tabular-nums">
+          {BOOK_PRICING.originalPrice}
+        </del>
+        <span className="font-bold text-sm text-[#172B49] tabular-nums">
+          {BOOK_PRICING.currentPrice}
+        </span>
+        <span aria-hidden="true" className="text-[#C6A45A]">
+          ·
+        </span>
+        <span className="text-[#347C78] font-medium">
+          {BOOK_META.productType}
+        </span>
+      </div>
 
       {/* Responsive Interactive Controls & Sequence Indicators */}
       <div className="mt-3 w-full max-w-[440px] flex flex-col sm:flex-row items-center justify-center gap-2">

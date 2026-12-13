@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { FINAL_PURCHASE_COPY } from "../content/bookData";
-import { BOOK_META } from "../content/siteConfig";
+import { BOOK_META, BOOK_PRICING } from "../content/siteConfig";
 import { BookCoverDisplay } from "./BookCoverDisplay";
 import { BuyNowButton } from "./BuyNowButton";
 import { RevealSection } from "./RevealSection";
@@ -69,7 +69,24 @@ export function FinalPurchaseAndFooter() {
                 </p>
               </div>
 
-              <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-4">
+              {/* Prominent Final Purchase Pricing Presentation */}
+              <div className="mt-6 bg-[#102038] border border-[#C6A45A]/50 rounded-md p-5 sm:p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <del className="text-lg sm:text-xl text-[#F5F0E5]/55 line-through tabular-nums">
+                      {BOOK_PRICING.originalPrice}
+                    </del>
+                    <span className="font-serif-display text-3xl sm:text-4xl font-bold text-white tracking-tight tabular-nums leading-none">
+                      {BOOK_PRICING.currentPrice}
+                    </span>
+                  </div>
+                  <p className="text-sm font-semibold text-[#C6A45A]">
+                    You Save {BOOK_PRICING.savings}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
                 <BuyNowButton
                   label={FINAL_PURCHASE_COPY.ctaLabel}
                   variant="gold"

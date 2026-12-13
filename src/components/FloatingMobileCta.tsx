@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { BOOK_META, SELAR_CHECKOUT_URL } from "../content/siteConfig";
+import {
+  BOOK_META,
+  BOOK_PRICING,
+  SELAR_CHECKOUT_URL,
+} from "../content/siteConfig";
 
 /**
  * Compact mobile-only floating BUY NOW bar.
@@ -54,16 +58,24 @@ export function FloatingMobileCta() {
           <p className="text-xs font-bold text-[#172B49] truncate">
             {BOOK_META.title}
           </p>
-          <p className="text-[11px] text-[#172B49]/65 truncate">
-            {BOOK_META.productType}
-          </p>
+          <div className="flex items-baseline gap-1.5 text-xs">
+            <del className="text-[11px] text-[#172B49]/50 line-through tabular-nums">
+              {BOOK_PRICING.originalPrice}
+            </del>
+            <span className="font-bold text-sm text-[#172B49] tabular-nums">
+              {BOOK_PRICING.currentPrice}
+            </span>
+            <span className="text-[11px] text-[#347C78] font-medium truncate">
+              · PDF
+            </span>
+          </div>
         </div>
 
         <a
           href={SELAR_CHECKOUT_URL}
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#172B49] text-white text-xs font-semibold rounded-md hover:bg-[#347C78] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
         >
-          <span>BUY NOW</span>
+          <span>BUY NOW · {BOOK_PRICING.currentPrice}</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
       </div>

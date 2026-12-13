@@ -14,6 +14,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -38,13 +39,25 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
-        {/* Zone 1: Single-line Wordmark */}
+        {/* Zone 1: Responsive Brand Logo */}
         <a
           href="#home"
           onClick={() => setMobileOpen(false)}
-          className="font-serif-display text-[15px] sm:text-lg font-bold tracking-tight text-[#172B49] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
+          className="inline-flex items-center shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347C78]"
         >
-          {BOOK_META.title}
+          {!logoError ? (
+            <img
+              src="https://i.ibb.co/hJGJP98J/taviq-logo.png"
+              alt="taviq logo"
+              referrerPolicy="no-referrer"
+              onError={() => setLogoError(true)}
+              className="h-8 sm:h-9 md:h-10 w-auto max-w-[150px] sm:max-w-[180px] md:max-w-[200px] object-contain block border-0"
+            />
+          ) : (
+            <span className="font-serif-display text-[15px] sm:text-lg font-bold tracking-tight text-[#172B49] whitespace-nowrap">
+              {BOOK_META.title}
+            </span>
+          )}
         </a>
 
         {/* Zone 2: Desktop Navigation Links */}

@@ -16,7 +16,7 @@ import {
   ToolkitSection,
 } from "./components/ToolkitAndAudienceSections";
 import { HERO_COPY, PROBLEM_COPY, SOLUTION_COPY } from "./content/bookData";
-import { BOOK_META } from "./content/siteConfig";
+import { BOOK_META, BOOK_PRICING } from "./content/siteConfig";
 
 export default function App() {
   return (
@@ -47,8 +47,21 @@ export default function App() {
                   ))}
                 </div>
 
+                {/* Hero Pricing Display */}
+                <div className="mt-7 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+                  <del className="text-base sm:text-lg text-[#172B49]/50 line-through tabular-nums">
+                    {BOOK_PRICING.originalPrice}
+                  </del>
+                  <span className="font-serif-display text-3xl sm:text-[2.125rem] font-bold text-[#172B49] tracking-tight tabular-nums leading-none">
+                    {BOOK_PRICING.currentPrice}
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold text-[#347C78]">
+                    Save {BOOK_PRICING.savings} · Instant PDF Access
+                  </span>
+                </div>
+
                 {/* Primary & Secondary Action Buttons */}
-                <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+                <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
                   <BuyNowButton
                     label={`BUY NOW · ${HERO_COPY.primaryCta}`}
                     variant="navy"

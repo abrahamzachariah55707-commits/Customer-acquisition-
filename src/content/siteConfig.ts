@@ -15,6 +15,12 @@ export const BOOK_META = {
   copyrightYear: "2026",
 };
 
+export const BOOK_PRICING = {
+  originalPrice: "₦5,000",
+  currentPrice: "₦3,000",
+  savings: "₦2,000",
+};
+
 /**
  * IMAGE ASSETS
  * -------------------------------------------------------------------------
